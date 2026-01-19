@@ -1,0 +1,351 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --firm-dark: #0a0a0f;
+  --firm-darker: #050508;
+  --firm-panel: #12121a;
+  --firm-border: #1e1e2e;
+  --firm-accent: #c9a227;
+  --firm-gold: #d4af37;
+  --firm-text: #e8e8ed;
+  --firm-muted: #8b8b99;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, var(--firm-darker) 0%, var(--firm-dark) 100%);
+  color: var(--firm-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--firm-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--firm-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--firm-muted);
+}
+
+/* Gold shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--firm-accent) 0%,
+    var(--firm-gold) 50%,
+    var(--firm-accent) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effect */
+.agent-card {
+  transition: all 0.3s ease;
+}
+
+.agent-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Dialog slide-in animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dialog-enter {
+  animation: slideIn 0.3s ease forwards;
+}
+
+/* Message fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ============================================
+   MINECRAFT-STYLE PORTAL EFFECTS
+   ============================================ */
+
+/* Portal glow animation */
+@keyframes portalGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 20px currentColor,
+      0 0 40px currentColor,
+      0 0 60px currentColor,
+      inset 0 0 20px rgba(255,255,255,0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 30px currentColor,
+      0 0 60px currentColor,
+      0 0 90px currentColor,
+      inset 0 0 30px rgba(255,255,255,0.2);
+  }
+}
+
+/* Portal swirl animation */
+@keyframes portalSwirl {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Portal pulse */
+@keyframes portalPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Portal enter effect */
+@keyframes portalEnter {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Portal card base */
+.portal-card {
+  position: relative;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.portal-card::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    currentColor,
+    transparent,
+    currentColor,
+    transparent
+  );
+  animation: portalSwirl 4s linear infinite;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.portal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0,0,0,0.8) 0%,
+    rgba(0,0,0,0.4) 50%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.portal-card:hover {
+  animation: portalPulse 1s ease infinite;
+}
+
+.portal-card:hover::before {
+  animation: portalSwirl 1s linear infinite;
+  opacity: 1;
+}
+
+/* Agent-specific portal colors */
+.portal-harvey {
+  color: #3b82f6;
+  background: radial-gradient(circle, #1e3a5f 0%, #0a1628 100%);
+}
+
+.portal-mike {
+  color: #60a5fa;
+  background: radial-gradient(circle, #1e40af 0%, #0a1628 100%);
+}
+
+.portal-donna {
+  color: #ef4444;
+  background: radial-gradient(circle, #7f1d1d 0%, #1a0a0a 100%);
+}
+
+.portal-louis {
+  color: #a855f7;
+  background: radial-gradient(circle, #4c1d95 0%, #1a0a1a 100%);
+}
+
+.portal-rachel {
+  color: #10b981;
+  background: radial-gradient(circle, #064e3b 0%, #0a1a14 100%);
+}
+
+/* Portal inner content */
+.portal-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+/* Particle effects */
+@keyframes particle {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+.portal-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portal-particles::before,
+.portal-particles::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: particle 2s ease-in-out infinite;
+}
+
+.portal-particles::before {
+  left: 30%;
+  top: 80%;
+  animation-delay: 0s;
+}
+
+.portal-particles::after {
+  left: 70%;
+  top: 80%;
+  animation-delay: 1s;
+}
+
+/* Nether portal style background */
+.nether-bg {
+  background:
+    radial-gradient(ellipse at top, #1a0a2e 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #2a0a1e 0%, transparent 50%),
+    linear-gradient(180deg, #0a0a0f 0%, #050508 100%);
+  min-height: 100vh;
+}
+
+/* Obsidian frame effect */
+.obsidian-frame {
+  border: 4px solid #1a1a2e;
+  box-shadow:
+    inset 0 0 10px rgba(0,0,0,0.8),
+    0 0 20px rgba(138, 43, 226, 0.2);
+}
+
+/* Active agent indicator */
+.agent-active {
+  animation: portalGlow 2s ease-in-out infinite;
+}
+
+/* Floating animation for cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Screen shake for actions */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+}

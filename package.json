@@ -1,0 +1,21 @@
+{
+  "name": "suits-agents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Agent Management System with Suits-inspired UI",
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:ui": "npm run dev --workspace=@suits-agents/ui",
+    "dev:server": "npm run dev --workspace=@suits-agents/server",
+    "dev:all": "npm run dev:server & npm run dev:ui",
+    "build": "npm run build --workspace=@suits-agents/ui && npm run build --workspace=@suits-agents/server",
+    "start": "npm run start --workspace=@suits-agents/server",
+    "preview": "npm run preview --workspace=@suits-agents/ui"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "keywords": ["ai", "agents", "suits", "legal"],
+  "author": "",
+  "license": "MIT"
+}
